@@ -13,15 +13,16 @@ def flood_fill_bfs(image, sr, sc, color):
     image[sr][sc] = color
     queue.append((sr, sc))
 
-    # While the queue has cells
+    # Process the queue
     while queue:
         r, c = queue.popleft()
 
-        # Check four neighbours
-        for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+        # Check four directions
+        for dr, dc in [(-1, 0), (1, 0),
+                       (0, -1), (0, 1)]:
+
             nr, nc = r + dr, c + dc
 
-            # Check if neighbour is inside the grid
             if (0 <= nr < len(image) and
                 0 <= nc < len(image[0]) and
                 image[nr][nc] == old):
